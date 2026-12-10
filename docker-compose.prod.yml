@@ -16,6 +16,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+      # Checked every 2 s while starting: Traefik routes nothing to a container until its first
+      # check passes, so a 30 s first check would mean 30 s of 404 after every restart
+      start_interval: 2s
     restart: unless-stopped
     read_only: true
     tmpfs:
